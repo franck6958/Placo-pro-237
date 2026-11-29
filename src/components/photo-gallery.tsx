@@ -7,6 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight, FrameCorners, Plus, X } from "@/components/icons";
 import { GALLERY, GALLERY_ROOMS, type GalleryRoom } from "@/lib/data";
 import { cn } from "@/lib/cn";
+import { NewBadge } from "@/components/new-badge";
 
 type Filter = GalleryRoom | "all";
 const PAGE = 12;
@@ -93,6 +94,7 @@ export function PhotoGallery() {
                   className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent opacity-90 transition-opacity duration-500 sm:opacity-70 sm:group-hover:opacity-100"
                 />
                 <div aria-hidden className="led-line absolute inset-x-6 top-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                <NewBadge addedAt={g.addedAt} className="absolute top-3 left-3" />
                 <span className="absolute top-3 right-3 grid size-9 place-items-center rounded-full bg-plaster/90 text-ink opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
                   <FrameCorners weight="bold" className="size-4" aria-hidden />
                 </span>

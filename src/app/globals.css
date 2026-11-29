@@ -167,8 +167,52 @@
   }
 }
 
+/* ---------- Bandeau « application Android » ---------- */
+#contenu { padding-top: var(--app-banner, 0px); transition: padding-top 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes app-wiggle {
+  0%, 70%, 100% { transform: translateY(0) rotate(0); }
+  74% { transform: translateY(-3px) rotate(-12deg); }
+  78% { transform: translateY(-3px) rotate(10deg); }
+  82% { transform: translateY(-1px) rotate(-6deg); }
+  86% { transform: translateY(0) rotate(3deg); }
+}
+@keyframes app-sweep {
+  0% { transform: translateX(-100%); }
+  60%, 100% { transform: translateX(100%); }
+}
+@keyframes app-ping {
+  0% { transform: scale(1); opacity: 0.7; }
+  80%, 100% { transform: scale(1.35, 1.6); opacity: 0; }
+}
+@keyframes app-nudge {
+  0%, 60%, 100% { transform: translateY(0); }
+  70% { transform: translateY(3px); }
+  80% { transform: translateY(0); }
+  88% { transform: translateY(2px); }
+}
+.app-wiggle { animation: app-wiggle 2.8s ease-in-out infinite; transform-origin: 50% 80%; }
+.app-sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 35%, rgb(240 138 62 / 0.28) 50%, transparent 65%);
+  animation: app-sweep 4.5s ease-in-out infinite;
+}
+.app-ping::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 9999px;
+  background: #d9620f;
+  animation: app-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+.app-nudge { animation: app-nudge 1.8s ease-in-out infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .app-wiggle, .app-nudge, .app-sweep::before, .app-ping::before { animation: none !important; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

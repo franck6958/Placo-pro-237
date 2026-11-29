@@ -5,6 +5,7 @@ import { Reveal } from "./reveal";
 import { MaskReveal } from "./motion-fx";
 import { Eyebrow } from "./ui";
 import { cn } from "@/lib/cn";
+import { JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 
 /**
  * En-tête de page intérieure.
@@ -93,6 +94,7 @@ export function PageHero({
           {children}
         </Reveal>
       </div>
+      <JsonLd data={breadcrumbJsonLd(crumbs)} />
     </section>
   );
 }

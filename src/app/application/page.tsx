@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { AndroidLogo, AppleLogo, DeviceMobile, Lightning, PhoneCall, ShieldCheck, WhatsappLogo } from "@/components/icons";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
@@ -7,11 +8,12 @@ import { LogoMark } from "@/components/logo";
 import { IconBadge } from "@/components/ui";
 import { APP } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Application Android",
   description:
-    "Téléchargez l'application PLACO PRO 237 pour Android : nos réalisations, nos services et votre devis gratuit, à portée de main.",
-};
+    "Téléchargez l'application PLACO PRO 237 pour Android : nos réalisations de faux plafonds, nos services et votre devis gratuit, à portée de main.",
+  path: "/application",
+});
 
 const FEATURES = [
   { icon: DeviceMobile, title: "Toujours sous la main", text: "Une icône sur votre écran d'accueil : nos réalisations et nos services en une touche." },

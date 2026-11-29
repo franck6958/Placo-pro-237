@@ -8,6 +8,7 @@ import { ArrowUpRight, Clock, PhoneCall, WhatsappLogo } from "@phosphor-icons/re
 import { Logo } from "./logo";
 import { NAV, SITE, waLink } from "@/lib/site";
 import { buttonClass } from "./ui";
+import { AppBanner } from "./app-download";
 import { cn } from "@/lib/cn";
 
 const MOBILE_NAV = [{ href: "/", label: "Accueil" }, ...NAV];
@@ -67,7 +68,8 @@ export function Header() {
   const solid = scrolled || open;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 pt-3 md:pt-4">
+    <header className="fixed inset-x-0 top-0 z-50">
+      <AppBanner hidden={open} />
       {/* Bande floue pleine largeur : le contenu qui défile sous la navbar est flouté, avec un fondu vers le bas */}
       <div
         aria-hidden
@@ -76,7 +78,7 @@ export function Header() {
           solid ? "opacity-100" : "opacity-0",
         )}
       />
-      <div className="container-x">
+      <div className="container-x pt-3 md:pt-4">
         <div
           className={cn(
             "flex h-[4.25rem] items-center justify-between gap-3 rounded-full border pr-2 pl-4 transition-all duration-500 ease-out-expo md:pl-5",

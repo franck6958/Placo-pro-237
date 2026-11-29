@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PLACO_VERSION', '2.2.0' );
+define( 'PLACO_VERSION', '2.5.2' );
 
 // Écran « Photos du site » (administration uniquement)
 if ( is_admin() ) {
@@ -313,6 +313,67 @@ function placo_ensure_permalinks() {
 	update_option( 'placo_rewrite_version', PLACO_VERSION, false );
 }
 add_action( 'after_switch_theme', 'placo_ensure_permalinks' );
+
+/* -------------------------------------------------------------------------
+ * Vitesse (et donc référencement) : les pages pré-générées sont servies
+ * directement par le serveur web, sans démarrer WordPress ni PHP.
+ * Les règles sont ajoutées dans le bloc WordPress du fichier .htaccess ;
+ * ce qui n'y correspond pas (formulaire, 404, administration) passe toujours
+ * par WordPress et le routeur ci-dessus. Désactivable avec
+ * define( 'PLACO_NO_HTACCESS', true ); dans wp-config.php.
+ * ---------------------------------------------------------------------- */
+function placo_static_rules() {
+	$home = wp_normalize_path( untrailingslashit( ABSPATH ) );
+	$base = (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH );
+	$base = '/' . trim( $base, '/' );
+	$base = '/' === $base ? '' : $base;
+
+	$out  = "# PLACO PRO 237 : pages servies directement (rapide)\n";
+	$out .= "<IfModule mod_mime.c>\nAddType application/vnd.android.package-archive .apk\n</IfModule>\n";
+	$out .= "<IfModule mod_rewrite.c>\nRewriteEngine On\n";
+	$skip = 'RewriteCond %{QUERY_STRING} !(^|&)(p|page_id|preview|s|rest_route|customize_changeset_uuid)= [NC]';
+	// Le dossier des photos est inclus même s'il n'existe pas encore (téléversement après l'installation).
+	$roots = array_unique( array_merge( array( get_template_directory() . '/site', placo_photos_dir() ), placo_site_roots() ) );
+	foreach ( $roots as $root ) {
+		$root = wp_normalize_path( $root );
+		// Le dossier doit se trouver sous la racine du site pour être adressable par URL.
+		if ( 0 !== strpos( $root, $home . '/' ) ) {
+			continue;
+		}
+		$url = $base . substr( $root, strlen( $home ) );
+		if ( preg_match( '/[\s"]/', $root . $url ) ) {
+			continue; // chemin non sûr dans .htaccess : WordPress s'en charge
+		}
+		// Accueil
+		$out .= "RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$\n{$skip}\nRewriteCond \"{$root}/index.html\" -f\nRewriteRule ^$ {$url}/index.html [L]\n";
+		// Pages : /faq → faq.html, /realisations/xxx → realisations/xxx.html
+		$out .= "RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$\n{$skip}\nRewriteCond %{REQUEST_FILENAME} !-f\nRewriteCond \"{$root}/$1.html\" -f\nRewriteRule ^(?!wp-|xmlrpc)(.+?)/?$ {$url}/$1.html [L]\n";
+		// Fichiers : scripts, styles, données de navigation, images, APK
+		$out .= "RewriteCond %{REQUEST_FILENAME} !-f\nRewriteCond \"{$root}/$1\" -f\nRewriteRule ^(?!wp-|xmlrpc)(.+\\.[A-Za-z0-9]+)$ {$url}/$1 [L]\n";
+	}
+	$out .= "</IfModule>\n\n";
+	return $out;
+}
+if ( ! defined( 'PLACO_NO_HTACCESS' ) || ! PLACO_NO_HTACCESS ) {
+	add_filter(
+		'mod_rewrite_rules',
+		function ( $rules ) {
+			return placo_static_rules() . $rules;
+		}
+	);
+}
+// En quittant ce thème, on retire ces règles du .htaccess.
+add_action(
+	'switch_theme',
+	function () {
+		remove_all_filters( 'mod_rewrite_rules' );
+		if ( ! function_exists( 'save_mod_rewrite_rules' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+			require_once ABSPATH . 'wp-admin/includes/misc.php';
+		}
+		flush_rewrite_rules( true );
+	}
+);
 add_action(
 	'init',
 	function () {

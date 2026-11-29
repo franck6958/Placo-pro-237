@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { ChatCircleDots, Clock, PhoneCall } from "@/components/icons";
 import { PageHero } from "@/components/page-hero";
@@ -9,10 +10,12 @@ import { ButtonLink, IconBadge } from "@/components/ui";
 import { FAQS } from "@/lib/data";
 import { SITE, waLink } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Questions fréquentes",
-  description: "Devis, délais, matériaux, pièces humides : les réponses aux questions fréquentes sur nos travaux de plâtrerie.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Questions fréquentes sur le faux plafond",
+  description:
+    "Prix et devis, délais, matériaux, plafond BA13 en pièce humide : les réponses aux questions fréquentes sur nos faux plafonds et travaux de plâtrerie au Cameroun.",
+  path: "/faq",
+});
 
 const faqJsonLd = {
   "@context": "https://schema.org",

@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { CalendarCheck, Handshake } from "@phosphor-icons/react/ssr";
@@ -13,6 +15,14 @@ import { CtaBanner } from "@/components/cta-banner";
 import { FAQS, PROJECTS, SERVICES, STRENGTHS } from "@/lib/data";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/cn";
+
+export const metadata: Metadata = pageMeta({
+  title: "Faux plafond & plâtrerie à Douala et Yaoundé | PLACO PRO 237",
+  absoluteTitle: true,
+  description:
+    "PLACO PRO 237 : faux plafonds en plâtre (BA13), plafonds LED, cloisons en placo, staff, corniches et décoration intérieure à Douala et Yaoundé. Visite et devis gratuits.",
+  path: "",
+});
 
 /** Engagements issus du flyer de la marque. */
 const GUARANTEES = [
@@ -51,7 +61,7 @@ export default function Home() {
           {/* Texte */}
           <div className="min-w-0">
             <Reveal>
-              <Eyebrow>Plâtrerie · Faux plafonds · Décoration</Eyebrow>
+              <Eyebrow>Faux plafonds & plâtrerie · Douala · Yaoundé</Eyebrow>
             </Reveal>
             <SplitTitle
               className="mt-6 text-[clamp(2.6rem,7vw,5.4rem)] leading-[1.02]"
@@ -210,7 +220,7 @@ export default function Home() {
                     {s.image ? (
                       <Image
                         src={s.image}
-                        alt=""
+                        alt={`${s.title} à Douala et Yaoundé — PLACO PRO 237`}
                         fill
                         sizes="(min-width: 1024px) 390px, (min-width: 640px) 46vw, 92vw"
                         className="object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.06]"
@@ -275,7 +285,7 @@ export default function Home() {
                 >
                   <Image
                     src={p.image}
-                    alt=""
+                    alt={`${p.title} — ${p.label.toLowerCase()} à ${p.city}`}
                     fill
                     sizes={i === 0 ? "(min-width: 768px) 700px, 92vw" : "(min-width: 768px) 500px, 92vw"}
                     className="object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.05]"

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, UI } from "@/components/icons";
@@ -11,11 +12,12 @@ import { CtaBanner } from "@/components/cta-banner";
 import { SERVICES } from "@/lib/data";
 import { cn } from "@/lib/cn";
 
-export const metadata: Metadata = {
-  title: "Services",
+export const metadata: Metadata = pageMeta({
+  title: "Faux plafond, placo, staff, LED : nos services",
   description:
-    "Faux plafonds, cloisons et doublages, staff et corniches, éclairage intégré, décoration intérieure, enduits et peinture à Douala et Yaoundé.",
-};
+    "Faux plafonds, cloisons et doublages en placo, staff et corniches, éclairage LED intégré, décoration intérieure, enduits et peinture à Douala et Yaoundé. Devis gratuit.",
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (

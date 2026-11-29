@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowUpRight, Crosshair, Eye, MapPinLine, Palette, ShieldCheck } from "@/components/icons";
 import { PageHero } from "@/components/page-hero";
@@ -12,11 +13,12 @@ import { CtaBanner } from "@/components/cta-banner";
 import { SERVICES, STRENGTHS, VALUES } from "@/lib/data";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "À propos",
+export const metadata: Metadata = pageMeta({
+  title: "À propos — plâtrier à Douala et Yaoundé",
   description:
-    "PLACO PRO 237, entreprise camerounaise spécialisée dans la plâtrerie et la décoration intérieure, à Douala et Yaoundé.",
-};
+    "PLACO PRO 237, entreprise camerounaise de plâtrerie et de décoration intérieure : faux plafonds, cloisons et staff à Douala et Yaoundé. Travail soigné, délais tenus.",
+  path: "/a-propos",
+});
 
 const VALUE_ICONS = [Crosshair, Eye, ShieldCheck, Palette];
 

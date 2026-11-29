@@ -2,9 +2,15 @@
  "parts": [
   "placo-pro-237-photos-1.zip",
   "placo-pro-237-photos-2.zip",
-  "placo-pro-237-photos-3.zip"
+  "placo-pro-237-photos-3.zip",
+  "placo-pro-237-photos-4.zip"
  ],
  "files": [
+  {
+   "path": "realisations/chambre-lignes-led-croisees-gorge.jpg",
+   "size": 57321,
+   "part": "placo-pro-237-photos-1.zip"
+  },
   {
    "path": "realisations/plafond_10.jpg",
    "size": 197786,
@@ -126,8 +132,58 @@
    "part": "placo-pro-237-photos-3.zip"
   },
   {
+   "path": "og-placo-pro-237.jpg",
+   "size": 71894,
+   "part": "placo-pro-237-photos-3.zip"
+  },
+  {
+   "path": "realisations/chambre-caissons-gorges-led-chaudes-avant.jpg",
+   "size": 50022,
+   "part": "placo-pro-237-photos-3.zip"
+  },
+  {
+   "path": "realisations/chambre-caissons-gorges-led-chaudes.jpg",
+   "size": 66291,
+   "part": "placo-pro-237-photos-3.zip"
+  },
+  {
    "path": "realisations/chambre-cercles-concentriques.jpg",
    "size": 107382,
+   "part": "placo-pro-237-photos-3.zip"
+  },
+  {
+   "path": "realisations/chambre-lignes-led-croisees-gorge-avant.jpg",
+   "size": 51817,
+   "part": "placo-pro-237-photos-3.zip"
+  },
+  {
+   "path": "realisations/chambre-lignes-led-paralleles-avant.jpg",
+   "size": 55084,
+   "part": "placo-pro-237-photos-3.zip"
+  },
+  {
+   "path": "realisations/chambre-lignes-led-paralleles.jpg",
+   "size": 65235,
+   "part": "placo-pro-237-photos-3.zip"
+  },
+  {
+   "path": "realisations/chantier-caisson-courbe-plaques-hydrofuges.jpg",
+   "size": 63049,
+   "part": "placo-pro-237-photos-3.zip"
+  },
+  {
+   "path": "realisations/chantier-caisson-geometrique-entrelace-avant.jpg",
+   "size": 48981,
+   "part": "placo-pro-237-photos-3.zip"
+  },
+  {
+   "path": "realisations/chantier-caisson-geometrique-entrelace.jpg",
+   "size": 64311,
+   "part": "placo-pro-237-photos-3.zip"
+  },
+  {
+   "path": "realisations/chantier-caisson-plaques-hydrofuges.jpg",
+   "size": 53316,
    "part": "placo-pro-237-photos-3.zip"
   },
   {
@@ -159,6 +215,141 @@
    "path": "realisations/plafond_20.jpg",
    "size": 108907,
    "part": "placo-pro-237-photos-3.zip"
+  },
+  {
+   "path": "realisations/salle-de-bain-lignes-led-en-l-avant.jpg",
+   "size": 50523,
+   "part": "placo-pro-237-photos-3.zip"
+  },
+  {
+   "path": "realisations/salle-de-bain-lignes-led-en-l.jpg",
+   "size": 70849,
+   "part": "placo-pro-237-photos-3.zip"
+  },
+  {
+   "path": "realisations/salon-caissons-lignes-led-spots-avant.jpg",
+   "size": 60762,
+   "part": "placo-pro-237-photos-3.zip"
+  },
+  {
+   "path": "realisations/salon-caissons-lignes-led-spots.jpg",
+   "size": 78421,
+   "part": "placo-pro-237-photos-3.zip"
+  },
+  {
+   "path": "realisations/salon-lignes-led-lustre-carre-avant.jpg",
+   "size": 61559,
+   "part": "placo-pro-237-photos-3.zip"
+  },
+  {
+   "path": "realisations/salon-lignes-led-lustre-carre.jpg",
+   "size": 79791,
+   "part": "placo-pro-237-photos-3.zip"
+  },
+  {
+   "path": "realisations/salon-rectangles-led-entrecroises.jpg",
+   "size": 51888,
+   "part": "placo-pro-237-photos-3.zip"
+  },
+  {
+   "path": "_next/static/media/08972ff468e678ff-s.3g3bt7l0ghqli.woff2",
+   "size": 24412,
+   "part": "placo-pro-237-photos-4.zip"
+  },
+  {
+   "path": "_next/static/media/1361b9baaefe9807-s.1d_6dtvtn9g3_.woff2",
+   "size": 21492,
+   "part": "placo-pro-237-photos-4.zip"
+  },
+  {
+   "path": "_next/static/media/1ff74236400f19e1-s.2i_4fubx_n-y1.woff2",
+   "size": 22224,
+   "part": "placo-pro-237-photos-4.zip"
+  },
+  {
+   "path": "_next/static/media/65341aea9fb91af5-s.p.1dqa_6e_ad4sj.woff2",
+   "size": 35508,
+   "part": "placo-pro-237-photos-4.zip"
+  },
+  {
+   "path": "_next/static/media/ca55bb71b529573f-s.3q4n78m6muld7.woff2",
+   "size": 24072,
+   "part": "placo-pro-237-photos-4.zip"
+  },
+  {
+   "path": "_next/static/media/f930139f24b0a17f-s.p.2w0lnotpt__ns.woff2",
+   "size": 37120,
+   "part": "placo-pro-237-photos-4.zip"
+  },
+  {
+   "path": "logo-placo-pro-237.png",
+   "size": 39999,
+   "part": "placo-pro-237-photos-4.zip"
+  },
+  {
+   "path": "realisations/cadre-led-rectangulaire-avant.jpg",
+   "size": 29352,
+   "part": "placo-pro-237-photos-4.zip"
+  },
+  {
+   "path": "realisations/cadre-led-rectangulaire.jpg",
+   "size": 37239,
+   "part": "placo-pro-237-photos-4.zip"
+  },
+  {
+   "path": "realisations/chambre-double-caisson-carre-avant.jpg",
+   "size": 27373,
+   "part": "placo-pro-237-photos-4.zip"
+  },
+  {
+   "path": "realisations/chambre-double-caisson-carre.jpg",
+   "size": 37999,
+   "part": "placo-pro-237-photos-4.zip"
+  },
+  {
+   "path": "realisations/chambre-ligne-led-plafonnier-avant.jpg",
+   "size": 34085,
+   "part": "placo-pro-237-photos-4.zip"
+  },
+  {
+   "path": "realisations/chambre-ligne-led-plafonnier.jpg",
+   "size": 43724,
+   "part": "placo-pro-237-photos-4.zip"
+  },
+  {
+   "path": "realisations/chantier-caisson-courbe-plaques-hydrofuges-avant.jpg",
+   "size": 44346,
+   "part": "placo-pro-237-photos-4.zip"
+  },
+  {
+   "path": "realisations/chantier-caisson-plaques-hydrofuges-avant.jpg",
+   "size": 36826,
+   "part": "placo-pro-237-photos-4.zip"
+  },
+  {
+   "path": "realisations/couloir-gorges-led-laterales-avant.jpg",
+   "size": 32281,
+   "part": "placo-pro-237-photos-4.zip"
+  },
+  {
+   "path": "realisations/couloir-gorges-led-laterales.jpg",
+   "size": 39666,
+   "part": "placo-pro-237-photos-4.zip"
+  },
+  {
+   "path": "realisations/couloir-plafonniers-joints-creux.jpg",
+   "size": 28098,
+   "part": "placo-pro-237-photos-4.zip"
+  },
+  {
+   "path": "realisations/plafond-lignes-led-angle.jpg",
+   "size": 40738,
+   "part": "placo-pro-237-photos-4.zip"
+  },
+  {
+   "path": "realisations/salon-rectangles-led-entrecroises-avant.jpg",
+   "size": 39194,
+   "part": "placo-pro-237-photos-4.zip"
   }
  ]
 }

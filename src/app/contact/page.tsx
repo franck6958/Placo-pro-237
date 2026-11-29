@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { ArrowRight, Clock, EnvelopeSimple, MapPin, PhoneCall } from "@/components/icons";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
@@ -7,10 +8,12 @@ import { WhatsAppIcon } from "@/components/whatsapp-float";
 import { IconBadge } from "@/components/ui";
 import { SITE, waLink } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact & devis gratuit",
-  description: "Décrivez votre projet de plâtrerie ou de décoration : visite et devis gratuit à Douala et Yaoundé.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Devis gratuit faux plafond — Douala, Yaoundé",
+  description:
+    "Demandez votre devis gratuit pour un faux plafond, une cloison en placo ou une décoration intérieure à Douala ou Yaoundé. Appel, WhatsApp ou formulaire : réponse rapide.",
+  path: "/contact",
+});
 
 const PHONES = SITE.phones;
 

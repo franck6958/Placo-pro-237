@@ -1,15 +1,16 @@
-# PLACO PRO 237 : mise en ligne sur WordPress (version 2.2.0)
+# PLACO PRO 237 : mise en ligne sur WordPress (version 2.5.2)
 
 Cette version installe sur WordPress **exactement le même site** que la version locale (http://localhost:3000) : mêmes pages, même design, mêmes animations, même galerie et même formulaire de devis.
 
-Le site est livré en **4 fichiers zip de moins de 2 Mo chacun** :
+Le site est livré en **5 fichiers zip de moins de 2 Mo chacun** :
 
 | Fichier | Contenu |
 |---|---|
 | `placo-pro-237.zip` | le thème : toutes les pages, le design, les scripts, les polices |
-| `placo-pro-237-photos-1.zip` | photos des réalisations (1/3) |
-| `placo-pro-237-photos-2.zip` | photos des réalisations (2/3) |
-| `placo-pro-237-photos-3.zip` | photos des réalisations (3/3) |
+| `placo-pro-237-photos-1.zip` | photos des réalisations (1/4) |
+| `placo-pro-237-photos-2.zip` | photos des réalisations (2/4) |
+| `placo-pro-237-photos-3.zip` | photos des réalisations (3/4) |
+| `placo-pro-237-photos-4.zip` | photos des réalisations (4/4) |
 
 ---
 
@@ -73,12 +74,25 @@ Si les e-mails n'arrivent pas, installez l'extension **WP Mail SMTP** et configu
 
 ## L'application Android
 
-Le site propose l'application Android à télécharger : page https://placopro237.com/application et bouton « Télécharger l'APK » en bas de chaque page.
+Le site propose l'application Android à télécharger : bandeau animé tout en haut du site, page https://placopro237.com/application et bouton « Télécharger l'APK » en bas de chaque page.
 Le fichier `placo-pro-237.apk` est inclus dans le thème, rien d'autre à installer.
 
 - L'application affiche le site en ligne : toute mise à jour du site apparaît aussitôt dans l'application, sans la réinstaller.
 - Pour la reconstruire (nouvelle icône, nouveau nom…) : `npm run build:apk`, puis `npm run build:wordpress`.
 - **Gardez précieusement** le dossier `placo-pro-237/android-app/signing/` (clé de signature et son mot de passe). Sans lui, les téléphones refuseront d'installer une nouvelle version par-dessus l'ancienne.
+
+## Référencement Google
+
+Le site est optimisé pour Google : titres, pages « Faux plafond Douala » et « Faux plafond Yaoundé », données structurées et pages servies plus vite.
+La suite (Search Console, fiche Google, avis clients) est expliquée pas à pas dans **`GUIDE-REFERENCEMENT.md`**.
+
+> **Version 2.5.2** : une photo de chantier en plus (caisson géométrique entrelacé). Installez le thème **puis téléversez de nouveau les 4 zips photos** ; WordPress vous le propose automatiquement.
+
+> **Version 2.5.1** : pastille « Nouveau » sur les nouvelles photos, qui disparaît automatiquement 48 h après leur ajout (le 30 novembre 2026 à 15 h 30). Seul le thème change : les 4 zips photos n'ont pas besoin d'être renvoyés si la 2.5.0 est déjà installée.
+
+> **Version 2.5.0** : 14 nouvelles photos dans la galerie et une section « Avant / Après » sur la page Réalisations. Après l'installation du thème, téléversez de nouveau **les 4 zips photos**.
+
+> La version 2.4.0 ajoutait une image (aperçu de partage). Après l'installation du thème, WordPress vous redemande donc les photos : téléversez de nouveau les 3 zips photos.
 
 ## Bon à savoir
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { JsonLd, pageMeta, serviceJsonLd } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -22,7 +23,12 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
   const { slug } = await params;
   const s = SERVICES.find((x) => x.slug === slug);
   if (!s) return {};
-  return { title: `${s.title} à Douala et Yaoundé`, description: s.short };
+  return pageMeta({
+    title: `${s.title} à Douala et Yaoundé`,
+    description: `${s.short} PLACO PRO 237 intervient à Douala et Yaoundé : visite et devis gratuits.`,
+    path: `/services/${s.slug}`,
+    image: s.image,
+  });
 }
 
 export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
@@ -219,6 +225,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       </nav>
 
       <CtaBanner title={`Votre projet « ${s.title} » commence ici.`} />
+      <JsonLd data={serviceJsonLd(s)} />
     </>
   );
 }

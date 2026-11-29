@@ -273,7 +273,31 @@ export const GALLERY_ROOMS: { key: GalleryRoom | "all"; label: string }[] = [
   { key: "deco", label: "Détails & déco" },
 ];
 
-export const GALLERY: { src: string; title: string; room: GalleryRoom; alt: string; w: number; h: number }[] = [
+/** `addedAt` : date d'ajout, une pastille « Nouveau » s'affiche pendant 48 h. */
+export const GALLERY: {
+  src: string;
+  title: string;
+  room: GalleryRoom;
+  alt: string;
+  w: number;
+  h: number;
+  addedAt?: string;
+}[] = [
+  { src: "/realisations/cadre-led-rectangulaire.jpg", title: "Plafond — cadre LED rectangulaire", room: "deco", alt: "Faux plafond plat avec cadre de profilés LED rectangulaire", w: 720, h: 1280, addedAt: "2026-11-28T15:30:00+01:00" },
+  { src: "/realisations/salon-rectangles-led-entrecroises.jpg", title: "Salon — rectangles LED entrecroisés", room: "salon", alt: "Plafond à décroché avec deux rectangles LED entrecroisés et suspension sphère", w: 1280, h: 720, addedAt: "2026-11-28T15:30:00+01:00" },
+  { src: "/realisations/chambre-lignes-led-croisees-gorge.jpg", title: "Chambre — lignes LED croisées et gorge chaude", room: "chambre", alt: "Chambre avec lignes LED croisées, gorge lumineuse chaude et plafonnier à anneaux", w: 1280, h: 720, addedAt: "2026-11-28T15:30:00+01:00" },
+  { src: "/realisations/chambre-lignes-led-paralleles.jpg", title: "Chambre — lignes LED parallèles et plafonnier", room: "chambre", alt: "Caisson avec lignes LED parallèles, gorge chaude et plafonnier rond", w: 720, h: 1280, addedAt: "2026-11-28T15:30:00+01:00" },
+  { src: "/realisations/chambre-ligne-led-plafonnier.jpg", title: "Chambre — ligne LED et plafonnier rond", room: "chambre", alt: "Plafond plat traversé de lignes LED avec plafonnier rond", w: 1280, h: 720, addedAt: "2026-11-28T15:30:00+01:00" },
+  { src: "/realisations/salle-de-bain-lignes-led-en-l.jpg", title: "Salle de bain — lignes LED en L", room: "eau", alt: "Salle de bain avec plafond hydrofuge et lignes LED en L", w: 720, h: 1280, addedAt: "2026-11-28T15:30:00+01:00" },
+  { src: "/realisations/couloir-plafonniers-joints-creux.jpg", title: "Couloir — plafonniers et joints creux", room: "entree", alt: "Couloir avec plafonniers ronds, joints creux et gorge chaude", w: 720, h: 1280, addedAt: "2026-11-28T15:30:00+01:00" },
+  { src: "/realisations/couloir-gorges-led-laterales.jpg", title: "Couloir — gorges LED latérales et spots", room: "entree", alt: "Couloir avec gorges lumineuses latérales et spots encastrés", w: 720, h: 1280, addedAt: "2026-11-28T15:30:00+01:00" },
+  { src: "/realisations/salon-lignes-led-lustre-carre.jpg", title: "Salon — lignes LED en cascade et lustre carré", room: "salon", alt: "Grand salon avec lignes LED en cascade, spots et lustre à cadres carrés", w: 1280, h: 720, addedAt: "2026-11-28T15:30:00+01:00" },
+  { src: "/realisations/chantier-caisson-courbe-plaques-hydrofuges.jpg", title: "Chantier — caisson courbe en plaques hydrofuges", room: "deco", alt: "Caisson à forme courbe en plaques de plâtre hydrofuges, avant bandes et peinture", w: 1280, h: 721, addedAt: "2026-11-28T15:30:00+01:00" },
+  { src: "/realisations/chantier-caisson-geometrique-entrelace.jpg", title: "Chantier — caisson géométrique entrelacé", room: "deco", alt: "Caisson géométrique à cadres entrelacés en plaques hydrofuges, avant bandes et peinture", w: 736, h: 916, addedAt: "2026-11-28T15:30:00+01:00" },
+  { src: "/realisations/chantier-caisson-plaques-hydrofuges.jpg", title: "Chantier — caisson en plaques hydrofuges", room: "deco", alt: "Faux plafond en plaques hydrofuges avec caisson décalé, en cours de pose", w: 1280, h: 721, addedAt: "2026-11-28T15:30:00+01:00" },
+  { src: "/realisations/salon-caissons-lignes-led-spots.jpg", title: "Salon — caissons étagés, lignes LED et spots", room: "salon", alt: "Grand salon avec caissons étagés, gorges chaudes, lignes LED et spots encastrés", w: 1280, h: 720, addedAt: "2026-11-28T15:30:00+01:00" },
+  { src: "/realisations/chambre-double-caisson-carre.jpg", title: "Chambre — double caisson carré", room: "chambre", alt: "Plafond à double caisson carré en retrait, avant éclairage", w: 1040, h: 780, addedAt: "2026-11-28T15:30:00+01:00" },
+  { src: "/realisations/chambre-caissons-gorges-led-chaudes.jpg", title: "Chambre — caissons et gorges LED chaudes", room: "chambre", alt: "Chambre avec caissons emboîtés et gorges lumineuses chaudes", w: 608, h: 1080, addedAt: "2026-11-28T15:30:00+01:00" },
   { src: "/realisations/plafond_02.jpg", title: "Salon — caisson LED et suspension circulaire", room: "salon", alt: "Salon avec faux plafond à caisson, lignes LED et suspension circulaire", w: 1401, h: 1600 },
   { src: "/realisations/plafond_14.jpg", title: "Séjour — caissons superposés et rosace", room: "salon", alt: "Séjour avec plafond à caissons superposés, corniches LED et rosace", w: 1600, h: 1597 },
   { src: "/realisations/plafond_10.jpg", title: "Mur TV — arche lumineuse et niches", room: "deco", alt: "Mur TV en plâtre avec arche lumineuse, niches éclairées et plafond circulaire", w: 1600, h: 1465 },
@@ -304,4 +328,23 @@ export const GALLERY: { src: string; title: string; room: GalleryRoom; alt: stri
   { src: "/realisations/salle-a-manger-suspensions.jpg", title: "Salle à manger — double caisson et suspensions", room: "repas", alt: "Salle à manger avec double caisson lumineux, spots et suspensions dorées", w: 1600, h: 1200 },
   { src: "/realisations/salle-de-bain-lignes-led.jpg", title: "Salle de bain — lignes LED en plafond hydrofuge", room: "eau", alt: "Salle de bain avec plafond hydrofuge et lignes LED géométriques", w: 1281, h: 1600 },
   { src: "/realisations/salle-d-eau-lignes-gorge.jpg", title: "Salle d'eau — lignes LED et gorge chaude", room: "eau", alt: "Salle d'eau avec lignes LED blanches et gorge lumineuse chaude", w: 1436, h: 1600 },
+];
+
+/** Photos brutes de chantier et leur version retouchée, affichées côte à côte. */
+export const BEFORE_AFTER = [
+  { before: "/realisations/cadre-led-rectangulaire-avant.jpg", after: "/realisations/cadre-led-rectangulaire.jpg", title: "Plafond — cadre LED rectangulaire", alt: "Faux plafond plat avec cadre de profilés LED rectangulaire", w: 720, h: 1280, addedAt: "2026-11-28T15:30:00+01:00" },
+  { before: "/realisations/salon-rectangles-led-entrecroises-avant.jpg", after: "/realisations/salon-rectangles-led-entrecroises.jpg", title: "Salon — rectangles LED entrecroisés", alt: "Plafond à décroché avec deux rectangles LED entrecroisés et suspension sphère", w: 1280, h: 720, addedAt: "2026-11-28T15:30:00+01:00" },
+  { before: "/realisations/chambre-lignes-led-croisees-gorge-avant.jpg", after: "/realisations/chambre-lignes-led-croisees-gorge.jpg", title: "Chambre — lignes LED croisées et gorge chaude", alt: "Chambre avec lignes LED croisées, gorge lumineuse chaude et plafonnier à anneaux", w: 1280, h: 720, addedAt: "2026-11-28T15:30:00+01:00" },
+  { before: "/realisations/chambre-lignes-led-paralleles-avant.jpg", after: "/realisations/chambre-lignes-led-paralleles.jpg", title: "Chambre — lignes LED parallèles et plafonnier", alt: "Caisson avec lignes LED parallèles, gorge chaude et plafonnier rond", w: 720, h: 1280, addedAt: "2026-11-28T15:30:00+01:00" },
+  { before: "/realisations/chambre-ligne-led-plafonnier-avant.jpg", after: "/realisations/chambre-ligne-led-plafonnier.jpg", title: "Chambre — ligne LED et plafonnier rond", alt: "Plafond plat traversé de lignes LED avec plafonnier rond", w: 1280, h: 720, addedAt: "2026-11-28T15:30:00+01:00" },
+  { before: "/realisations/salle-de-bain-lignes-led-en-l-avant.jpg", after: "/realisations/salle-de-bain-lignes-led-en-l.jpg", title: "Salle de bain — lignes LED en L", alt: "Salle de bain avec plafond hydrofuge et lignes LED en L", w: 720, h: 1280, addedAt: "2026-11-28T15:30:00+01:00" },
+  { before: "/realisations/couloir-plafonniers-joints-creux-avant.jpg", after: "/realisations/couloir-plafonniers-joints-creux.jpg", title: "Couloir — plafonniers et joints creux", alt: "Couloir avec plafonniers ronds, joints creux et gorge chaude", w: 720, h: 1280, addedAt: "2026-11-28T15:30:00+01:00" },
+  { before: "/realisations/couloir-gorges-led-laterales-avant.jpg", after: "/realisations/couloir-gorges-led-laterales.jpg", title: "Couloir — gorges LED latérales et spots", alt: "Couloir avec gorges lumineuses latérales et spots encastrés", w: 720, h: 1280, addedAt: "2026-11-28T15:30:00+01:00" },
+  { before: "/realisations/salon-lignes-led-lustre-carre-avant.jpg", after: "/realisations/salon-lignes-led-lustre-carre.jpg", title: "Salon — lignes LED en cascade et lustre carré", alt: "Grand salon avec lignes LED en cascade, spots et lustre à cadres carrés", w: 1280, h: 720, addedAt: "2026-11-28T15:30:00+01:00" },
+  { before: "/realisations/chantier-caisson-courbe-plaques-hydrofuges-avant.jpg", after: "/realisations/chantier-caisson-courbe-plaques-hydrofuges.jpg", title: "Chantier — caisson courbe en plaques hydrofuges", alt: "Caisson à forme courbe en plaques de plâtre hydrofuges, avant bandes et peinture", w: 1280, h: 721, addedAt: "2026-11-28T15:30:00+01:00" },
+  { before: "/realisations/chantier-caisson-geometrique-entrelace-avant.jpg", after: "/realisations/chantier-caisson-geometrique-entrelace.jpg", title: "Chantier — caisson géométrique entrelacé", alt: "Caisson géométrique à cadres entrelacés en plaques hydrofuges, avant bandes et peinture", w: 736, h: 916, addedAt: "2026-11-28T15:30:00+01:00" },
+  { before: "/realisations/chantier-caisson-plaques-hydrofuges-avant.jpg", after: "/realisations/chantier-caisson-plaques-hydrofuges.jpg", title: "Chantier — caisson en plaques hydrofuges", alt: "Faux plafond en plaques hydrofuges avec caisson décalé, en cours de pose", w: 1280, h: 721, addedAt: "2026-11-28T15:30:00+01:00" },
+  { before: "/realisations/salon-caissons-lignes-led-spots-avant.jpg", after: "/realisations/salon-caissons-lignes-led-spots.jpg", title: "Salon — caissons étagés, lignes LED et spots", alt: "Grand salon avec caissons étagés, gorges chaudes, lignes LED et spots encastrés", w: 1280, h: 720, addedAt: "2026-11-28T15:30:00+01:00" },
+  { before: "/realisations/chambre-double-caisson-carre-avant.jpg", after: "/realisations/chambre-double-caisson-carre.jpg", title: "Chambre — double caisson carré", alt: "Plafond à double caisson carré en retrait, avant éclairage", w: 1040, h: 780, addedAt: "2026-11-28T15:30:00+01:00" },
+  { before: "/realisations/chambre-caissons-gorges-led-chaudes-avant.jpg", after: "/realisations/chambre-caissons-gorges-led-chaudes.jpg", title: "Chambre — caissons et gorges LED chaudes", alt: "Chambre avec caissons emboîtés et gorges lumineuses chaudes", w: 608, h: 1080, addedAt: "2026-11-28T15:30:00+01:00" },
 ];

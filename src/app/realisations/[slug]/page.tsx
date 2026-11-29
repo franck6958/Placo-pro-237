@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Buildings, MapPin, Tag } from "@/components/icons";
@@ -21,11 +22,12 @@ export async function generateMetadata({ params }: PageProps<"/realisations/[slu
   const { slug } = await params;
   const p = PROJECTS.find((x) => x.slug === slug);
   if (!p) return {};
-  return {
-    title: `${p.title} — ${p.city}`,
-    description: p.summary,
-    ...(p.image ? { openGraph: { images: [p.image] } } : {}),
-  };
+  return pageMeta({
+    title: `${p.title} — ${p.label} à ${p.city}`,
+    description: `${p.summary} Réalisation PLACO PRO 237 à ${p.city}.`,
+    path: `/realisations/${p.slug}`,
+    image: p.image,
+  });
 }
 
 export default async function ProjectPage({ params }: PageProps<"/realisations/[slug]">) {

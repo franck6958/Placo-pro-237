@@ -17,6 +17,7 @@ Prérequis : Node (dépendances installées) et Python avec Pillow.
 
 from __future__ import annotations
 
+import datetime
 import json
 import os
 import re
@@ -32,7 +33,7 @@ from PIL import Image
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-VERSION = sys.argv[1] if len(sys.argv) > 1 else "2.2.0"
+VERSION = sys.argv[1] if len(sys.argv) > 1 else "2.4.1"
 ZIP_LIMIT = 1_950_000  # octets : marge sous 2 Mo
 THEME_SLUG = "placo-pro-237"
 PHOTOS_SLUG = "placo-pro-237-photos"
@@ -108,10 +109,12 @@ def add_seo_files(site: Path) -> None:
         if p.name not in ("404.html", "_not-found.html") and "_not-found" not in p.parts
     )
     urls = ["" if p == "index" else "/" + p for p in pages]
+    today = datetime.date.today().isoformat()
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
         prio = "1.0" if u == "" else "0.8" if u.count("/") == 1 else "0.6"
-        xml.append(f"  <url><loc>{url}{u}</loc><priority>{prio}</priority></url>")
+        freq = "weekly" if u in ("", "/realisations") else "monthly"
+        xml.append(f"  <url><loc>{url}{u}</loc><lastmod>{today}</lastmod><changefreq>{freq}</changefreq><priority>{prio}</priority></url>")
     xml.append("</urlset>")
     (site / "sitemap.xml").write_text("\n".join(xml) + "\n", encoding="utf-8")
     (site / "robots.txt").write_text(

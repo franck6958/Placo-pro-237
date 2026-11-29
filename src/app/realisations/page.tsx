@@ -1,19 +1,23 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { MapPin } from "@/components/icons";
 import { PageHero } from "@/components/page-hero";
 import { ProjectsGallerySection } from "@/components/projects-gallery";
 import { CtaBanner } from "@/components/cta-banner";
 import { PhotoGallery } from "@/components/photo-gallery";
+import { BeforeAfterGrid } from "@/components/before-after";
 import { Stagger, StaggerItem } from "@/components/reveal";
 import { SectionHead } from "@/components/ui";
 import { GALLERY, PROJECTS } from "@/lib/data";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Réalisations",
-  description: "Faux plafonds, cloisons et décoration intérieure : découvrez des projets PLACO PRO 237 à Douala et Yaoundé.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Réalisations : faux plafonds et décoration à Douala, Yaoundé",
+  description:
+    "Photos de nos chantiers : faux plafonds LED, plafonds à caissons, staff, corniches, cloisons et meubles TV en plâtre réalisés à Douala et Yaoundé par PLACO PRO 237.",
+  path: "/realisations",
+});
 
 /** Les coulisses : étapes visibles sur chantier (photos de matériaux et de pose). */
 const BACKSTAGE = [
@@ -113,6 +117,24 @@ export default function RealisationsPage() {
           </div>
           <div className="mt-10">
             <PhotoGallery />
+          </div>
+        </div>
+      </section>
+
+      {/* Avant / Après */}
+      <section aria-labelledby="avant-apres" className="py-20 md:py-28">
+        <div className="container-x">
+          <SectionHead
+            eyebrow="Avant / Après"
+            title={
+              <span id="avant-apres">
+                La photo de chantier, <em className="italic">puis le rendu final</em>.
+              </span>
+            }
+            text="À gauche la photo prise sur le chantier, à droite la même prise de vue retouchée : lumière corrigée, blancs fidèles et lignes LED plus nettes."
+          />
+          <div className="mt-10">
+            <BeforeAfterGrid />
           </div>
         </div>
       </section>

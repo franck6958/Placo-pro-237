@@ -95,7 +95,16 @@ export function Footer() {
                 </a>
               </li>
               <li className="flex min-h-9 items-center gap-3">
-                <MapPin weight="duotone" className="size-5 text-gold" aria-hidden /> {SITE.cities.join(" · ")}
+                <MapPin weight="duotone" className="size-5 shrink-0 text-gold" aria-hidden />
+                <span>
+                  <Link href="/faux-plafond-douala" className="transition-colors hover:text-gold-light">
+                    Faux plafond Douala
+                  </Link>
+                  {" · "}
+                  <Link href="/faux-plafond-yaounde" className="transition-colors hover:text-gold-light">
+                    Yaoundé
+                  </Link>
+                </span>
               </li>
               <li className="flex min-h-9 items-center gap-3">
                 <Clock weight="duotone" className="size-5 text-gold" aria-hidden /> {SITE.hours}

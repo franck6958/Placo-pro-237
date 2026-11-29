@@ -31,7 +31,7 @@ export function ProjectCard({
       <div className="relative aspect-[4/5] overflow-hidden rounded-[20px]">
         <ProjectVisual
           project={project}
-          alt=""
+          alt={`${project.title} — ${project.label.toLowerCase()} à ${project.city} par PLACO PRO 237`}
           sizes={sizes}
           className="size-full"
           imageClassName="transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.06] motion-reduce:group-hover:scale-100"
